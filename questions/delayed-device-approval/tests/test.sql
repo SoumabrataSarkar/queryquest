@@ -4,8 +4,8 @@ BEGIN;
 CREATE TEMP TABLE test_schema_initializer (id integer);
 SET LOCAL search_path TO pg_temp;
 \ir ../setup.sql
-CREATE TEMP VIEW actual AS
-\ir ../solution.sql
+\set solution `cat questions/delayed-device-approval/solution.sql`
+CREATE TEMP VIEW actual AS :solution
 CREATE TEMP TABLE expected (user_id integer NOT NULL);
 INSERT INTO expected VALUES (201), (204);
 DO $$
