@@ -4,4 +4,4 @@ Join events to their request, keep valid approvals, and find the earliest approv
 
 Filtering to day 3 before finding the minimum would miss earlier approvals and produce incorrect answers. Reminders and rejections are not approvals; approvals before creation are ignored. A date comparison differs from measuring 48 hours elapsed. Logical processing is a teaching model; a database's actual physical plan can differ.
 
-This solution and sample have not yet been executed in PostgreSQL.
+The sample and the documented edge-case fixtures passed against PostgreSQL 16 in GitHub Actions.
