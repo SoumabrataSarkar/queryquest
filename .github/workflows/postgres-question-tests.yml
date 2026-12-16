@@ -1,0 +1,31 @@
+name: PostgreSQL question tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  delayed-device-approval:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: queryquest_test
+          POSTGRES_PASSWORD: local_test_only
+          POSTGRES_DB: queryquest_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U queryquest_test -d queryquest_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run sample and edge cases
+        env:
+          PGPASSWORD: local_test_only
+        run: psql -h localhost -U queryquest_test -d queryquest_test -v ON_ERROR_STOP=1 -f questions/delayed-device-approval/tests/test.sql
